@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brand X — Simplu. Rapid. Scalabil.</title>
+  <meta name="description" content="Landing page modern, responsiv, fără dependințe, gata de personalizat pentru produsul tău." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0d10;
+      --bg-soft:#11141a;
+      --card:#0f1217;
+      --text:#e6e9ef;
+      --muted:#a7b0c0;
+      --brand:#3b82f6;
+      --brand-600:#2563eb;
+      --accent:#22d3ee;
+      --ring: 0 0 0 8px rgba(59,130,246,.15);
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f8fafc; --bg-soft:#f1f5f9; --card:#ffffff; --text:#0b1220; --muted:#334155; --ring:0 0 0 8px rgba(37,99,235,.12); --shadow:0 10px 30px rgba(2,6,23,.08);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,rgba(34,211,238,.15),transparent),radial-gradient(900px 500px at 0% 0%,rgba(59,130,246,.15),transparent),var(--bg);color:var(--text);}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,92%);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.2rem;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-weight:700;box-shadow:var(--shadow);transition:transform .15s ease,filter .2s ease}
+    .btn:hover{transform:translateY(-2px);filter:saturate(1.1)}
+    .btn.ghost{background:transparent;border:1px solid rgba(148,163,184,.35);color:var(--text)}
+    .btn.ghost:hover{border-color:var(--brand);}
+    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(6px);background:color-mix(in srgb, var(--bg), transparent 20%);border-bottom:1px solid rgba(148,163,184,.12);z-index:50}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+    .brand{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.2px}
+    .logo{width:36px;height:36px;border-radius:10px;background:conic-gradient(from 220deg,var(--brand),var(--accent));box-shadow:var(--shadow)}
+    .nav-links{display:flex;gap:1.2rem}
+    .nav-links a{padding:.6rem .8rem;border-radius:10px;color:var(--muted)}
+    .nav-links a:hover{color:var(--text);background:var(--bg-soft)}
+    .menu{display:none}
+    @media (max-width: 860px){
+      .menu{display:block}
+      .nav-links{display:none}
+    }
+    /* Hero */
+    .hero{padding:6rem 0 4rem;display:grid;grid-template-columns:1.2fr 1fr;gap:2.2rem;align-items:center}
+    .kicker{display:inline-flex;gap:.6rem;align-items:center;padding:.35rem .6rem;border:1px solid rgba(148,163,184,.25);border-radius:999px;color:var(--muted);font-size:.85rem}
+    h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;margin:.7rem 0 1.1rem}
+    .lead{font-size:1.05rem;color:var(--muted);max-width:60ch}
+    .cta{display:flex;gap:1rem;align-items:center;margin-top:1.6rem;flex-wrap:wrap}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0)),var(--card);border:1px solid rgba(148,163,184,.15);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow)}
+    .hero-visual{position:relative}
+    .screen{aspect-ratio:16/10;border-radius:16px;background:linear-gradient(180deg,#0b1220, #0f172a);border:1px solid rgba(148,163,184,.2);box-shadow:var(--shadow);overflow:hidden}
+    .code{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-size:.9rem;color:#e2e8f0;padding:1rem;height:100%;display:grid;align-content:start;gap:.5rem}
+    .tag{color:#93c5fd}
+    .val{color:#34d399}
+    .comment{color:#94a3b8}
+    .glow{position:absolute;inset:auto -10% -10% -10%;height:60%;filter:blur(40px);background:radial-gradient(60% 60% at 50% 40%,rgba(59,130,246,.25),transparent)}
+    @media (max-width: 960px){.hero{grid-template-columns:1fr}}
+
+    /* Value props */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin:2.6rem 0}
+    @media (max-width: 960px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid rgba(148,163,184,.15);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow)}
+    .card h3{margin:.2rem 0 .4rem;font-size:1.1rem}
+    .pill{display:inline-flex;align-items:center;gap:.5rem;padding:.32rem .6rem;border-radius:999px;background:rgba(59,130,246,.12);color:#93c5fd;font-weight:600;font-size:.82rem}
+
+    /* Testimonials */
+    .quotes{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+    @media (max-width: 960px){.quotes{grid-template-columns:1fr}}
+    .quote{padding:1.2rem;border-radius:var(--radius);background:linear-gradient(180deg,rgba(34,211,238,.06),rgba(59,130,246,.06)),var(--card);border:1px solid rgba(148,163,184,.15)}
+    .quote p{color:var(--text)}
+
+    /* CTA block */
+    .cta-block{margin:3rem 0;padding:2rem;border-radius:var(--radius);background:linear-gradient(120deg,rgba(59,130,246,.15),rgba(34,211,238,.12));border:1px solid rgba(148,163,184,.18)}
+
+    /* Footer */
+    footer{margin:3rem 0 2rem;color:var(--muted);font-size:.95rem}
+    .footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px dashed rgba(148,163,184,.3);padding-top:1.2rem}
+
+    /* Dialog */
+    dialog{border:none;border-radius:16px;max-width:min(680px,92%);padding:0;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+    dialog::backdrop{background:rgba(2,6,23,.6)}
+    .dialog-body{padding:1.2rem}
+    .field{display:grid;gap:.5rem;margin:.9rem 0}
+    .field input, .field textarea{width:100%;padding:.9rem 1rem;border:1px solid rgba(148,163,184,.25);border-radius:12px;background:var(--bg);color:var(--text)}
+    .field input:focus, .field textarea:focus{outline:none;box-shadow:var(--ring);border-color:var(--brand)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="brand" aria-label="Brand X acasă">
+          <span class="logo"></span>
+          <span>Brand X</span>
+        </a>
+        <div class="nav-links" aria-label="Navigație primară">
+          <a href="#features">Funcționalități</a>
+          <a href="#beneficii">Avantaje</a>
+          <a href="#testimonials">Feedback</a>
+          <a href="#contact" class="btn ghost">Contact</a>
+        </div>
+        <button class="menu btn ghost" id="menuBtn" aria-controls="mobileNav" aria-expanded="false">Meniu</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile nav -->
+  <div id="mobileNav" hidden style="border-bottom:1px solid rgba(148,163,184,.12);background:var(--bg-soft)">
+    <div class="container" style="padding: .6rem 0; display:grid; gap:.4rem">
+      <a href="#features">Funcționalități</a>
+      <a href="#beneficii">Avantaje</a>
+      <a href="#testimonials">Feedback</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <span class="kicker">🚀 Lansare accelerată • Fără pluginuri</span>
+        <h1>Site modern, cu impact. Gata de personalizat în 5 minute.</h1>
+        <p class="lead">Hârtie igienică pentru MVP-uri? Nu aici. Ai un template curat, responsiv, accesibil și scalabil. Înlocuiește titlurile, adaptează paleta de culori și ești live.
+        </p>
+        <div class="cta">
+          <a href="#contact" class="btn">Începe acum</a>
+          <a href="#features" class="btn ghost">Vezi detalii</a>
+        </div>
+        <div class="hero-card" style="margin-top:1.6rem">
+          <strong>TL;DR:</strong> un singur fișier HTML. Zero dependențe. Performanță demnă de KPI-uri frumoase.
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="screen" aria-label="Previzualizare cod">
+          <pre class="code"><span class="comment">// onBrand: stil simplu, clar, rapid</span>
+&lt;<span class="tag">section</span> id=<span class="val">"hero"</span>&gt;
+  &lt;<span class="tag">h1</span>&gt;Simplu. Rapid. Scalabil.&lt;/<span class="tag">h1</span>&gt;
+  &lt;<span class="tag">p</span>&gt;Construiește valoare, nu doar pagini.&lt;/<span class="tag">p</span>&gt;
+&lt;/<span class="tag">section</span>&gt;
+          </pre>
+        </div>
+        <div class="glow" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="features" class="container">
+      <div class="grid">
+        <article class="card">
+          <span class="pill">⚡ Performanță</span>
+          <h3>Fără framework</h3>
+          <p>Un fișier, fără JS inutil. Încărcare rapidă și scoruri bune la audituri de performanță.</p>
+        </article>
+        <article class="card">
+          <span class="pill">🎨 Design</span>
+          <h3>Estetică modernă</h3>
+          <p>Paletă dark/light adaptivă, umbre soft, colțuri rotunjite. Îi place și managerului, și utilizatorului.</p>
+        </article>
+        <article class="card">
+          <span class="pill">🔒 Accesibilitate</span>
+          <h3>Prietenos cu toți</h3>
+          <p>Contrast corect, elemente semantic corecte, focus vizibil. UX fără surprize.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="beneficii" class="container">
+      <div class="grid">
+        <article class="card">
+          <h3>Time-to-value</h3>
+          <p>Copy-paste, înlocuiești 6 texte, pui logo-ul și deja pari serios.</p>
+        </article>
+        <article class="card">
+          <h3>Scalabil</h3>
+          <p>Extinzi pe secțiuni: prețuri, blog, FAQ. Grid-ul deja e setat pentru mobile-first.</p>
+        </article>
+        <article class="card">
+          <h3>Compatibilitate</h3>
+          <p>Funcționează pe browsere moderne. Fără artificii exotice, fără build step.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="testimonials" class="container">
+      <h2 style="margin:1rem 0 1rem">Ce zic oamenii</h2>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote>
+            <p>„Am lansat un landing în pauza de prânz. KPI-urile au zis mulțumesc.”</p>
+          </blockquote>
+          <figcaption>— Alex, PM</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>
+            <p>„Design curat, fără să mă lupt cu tooluri. Asta da eficiență operațională.”</p>
+          </blockquote>
+          <figcaption>— Ioana, Marketing</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="container cta-block" aria-labelledby="contact-title">
+      <h2 id="contact-title" style="margin:0 0 .6rem">Hai să discutăm</h2>
+      <p class="lead">Completează formularul și îți răspundem cu un plan de acțiune care arată bine în orice status meeting.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem">
+        <button class="btn" id="openDialog">Trimite mesaj</button>
+        <a class="btn ghost" href="mailto:contact@brandx.dev">contact@brandx.dev</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer">
+      <div class="brand"><span class="logo"></span><span>Brand X</span></div>
+      <div>© <span id="year"></span> Brand X. Toate drepturile rezervate.</div>
+    </div>
+  </footer>
+
+  <!-- CONTACT DIALOG -->
+  <dialog id="contactDialog" aria-labelledby="dialogTitle">
+    <form method="dialog" style="margin:0">
+      <div class="dialog-body">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 id="dialogTitle" style="margin:.2rem 0 0">Trimite un mesaj</h3>
+          <button class="btn ghost" value="cancel" aria-label="Închide">Închide</button>
+        </div>
+        <div class="field">
+          <label for="name">Nume</label>
+          <input id="name" name="name" placeholder="Numele tău" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="exemplu@email.com" required />
+        </div>
+        <div class="field">
+          <label for="msg">Mesaj</label>
+          <textarea id="msg" name="msg" rows="5" placeholder="Spune-ne pe scurt ce vrei să obții." required></textarea>
+        </div>
+        <div style="display:flex;gap:.8rem;justify-content:flex-end;margin-top:1rem">
+          <button class="btn ghost" value="cancel">Renunță</button>
+          <button class="btn" id="sendBtn">Trimite</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    // Mobile nav toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn?.addEventListener('click', () => {
+      const isHidden = mobileNav.hasAttribute('hidden');
+      mobileNav.toggleAttribute('hidden');
+      menuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    // Dialog
+    const dlg = document.getElementById('contactDialog');
+    document.getElementById('openDialog')?.addEventListener('click', () => dlg.showModal());
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Fake submit with validation demo
+    document.getElementById('sendBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const msg = document.getElementById('msg');
+      if (!name.checkValidity() || !email.checkValidity() || !msg.checkValidity()) {
+        [name,email,msg].forEach(el=>{ if(!el.checkValidity()){ el.focus(); el.reportValidity(); }});
+        return;
+      }
+      dlg.close();
+      alert('Mulțumim! Mesajul tău a fost recepționat.');
+    });
+  </script>
+</body>
+</html>
